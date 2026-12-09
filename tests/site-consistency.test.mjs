@@ -29,6 +29,10 @@ describe("every page", () => {
       }
     });
 
+    test(`${name}: shows messages on the page instead of browser alerts`, () => {
+      assert.doesNotMatch(html, /\balert\(/);
+    });
+
     test(`${name}: has a title and a mobile viewport`, () => {
       assert.match(html, /<title>[^<]+<\/title>/);
       assert.match(html, /name="viewport"/);
@@ -79,6 +83,14 @@ describe("shop page", () => {
       assert.match(row, /class="product-anchor-price"/);
       assert.match(row, /class="product-lowest-price"/);
     }
+  });
+
+  test("pay button can be clicked again after checkout fails to start", () => {
+    const handler = html.slice(html.indexOf("document.getElementById('buy')"));
+    assert.match(handler, /function resetBuyButton\(\)/);
+    const catchStart = handler.indexOf("} catch (err) {");
+    const catchBlock = handler.slice(catchStart, handler.indexOf("});", catchStart));
+    assert.match(catchBlock, /resetBuyButton\(\)/);
   });
 
   test("has the BoxNow map and the pay button the checkout script uses", () => {

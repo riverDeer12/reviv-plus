@@ -161,10 +161,10 @@ Naziv proizvoda u cjeniku preuzima se iz Stripea. Ako ga promijenite u Stripeu, 
 ## Česta pitanja
 
 **Ne vidim cijene uz proizvode.**
-Cijene se učitavaju s poslužitelja. Osvježite stranicu. Ako se i dalje ne prikazuju, pokušajte kasnije ili nam se javite.
+Cijene se učitavaju s poslužitelja. Ako se pojavi poruka „Cijene trenutno nije moguće učitati.”, osvježite stranicu. Ako se i dalje ne prikazuju, pokušajte kasnije ili nam se javite.
 
 **Kliknuo sam „Idi na plaćanje” i ništa se ne događa.**
-Provjerite jeste li odabrali paketomat i imate li proizvod u košarici. Ako je gumb ostao u stanju učitavanja, osvježite stranicu (podaci u košarici ostaju sačuvani) i pokušajte ponovno.
+Provjerite jeste li odabrali paketomat i imate li proizvod u košarici; stranica će vas na to upozoriti porukom. Ako se pojavi poruka „Plaćanje trenutno nije moguće pokrenuti.”, pričekajte nekoliko minuta i ponovno kliknite **Idi na plaćanje**. Proizvodi i paketomat ostaju sačuvani.
 
 **U košarici je kriva cijena.**
 Košarica uvijek prikazuje trenutnu cijenu sa stranice. Osvježite stranicu da se cijene ponovno učitaju.

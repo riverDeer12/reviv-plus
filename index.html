@@ -1332,7 +1332,7 @@
 
             } catch (err) {
                 console.error(err);
-                alert('Something went wrong while getting products.');
+                showToast(`<i style="margin-right: 1.5rem" class="fa fa-exclamation-triangle fa-2x ms-2" aria-hidden="true"></i>Cijene trenutno nije moguće učitati. Osvježite stranicu ili pokušajte kasnije.`, "toast-warning");
             }
         }
 
@@ -1536,27 +1536,28 @@
 
         const icon = buyButton.querySelector("i");
 
-        // Prevent adding multiple spinners
-        if (!buyButton.classList.contains("loading")) {
-            buyButton.classList.add("loading");
+        // Ignore further clicks while checkout is starting.
+        if (buyButton.classList.contains("loading")) return;
 
-            // Replace the credit-card icon with a spinner
-            if (icon) icon.style.display = "none";
+        buyButton.classList.add("loading");
 
-            const spinner = document.createElement("span");
-            spinner.classList.add("spinner");
-            buyButton.appendChild(spinner);
+        // Replace the credit-card icon with a spinner
+        if (icon) icon.style.display = "none";
+
+        const spinner = document.createElement("span");
+        spinner.classList.add("spinner");
+        buyButton.appendChild(spinner);
+
+        // Puts the button back so the customer can try again.
+        function resetBuyButton() {
+            spinner.remove();
+            if (icon) icon.style.display = "";
+            buyButton.classList.remove("loading");
         }
 
         if (!('boxnowLockerId' in localStorage) || !localStorage.getItem('boxnowLockerId')) {
             showToast(`<i style="margin-right: 1.5rem" class="fa fa-box-open fa-2x ms-2" aria-hidden="true"></i>Paketomat nije odabran.`, "toast-warning");
-
-            if (icon) icon.style.display = "";
-
-            buyButton.classList.remove("loading");
-
-            document.querySelectorAll('.spinner').forEach(el => el.remove());
-
+            resetBuyButton();
             return;
         }
 
@@ -1566,13 +1567,7 @@
             localStorage.getItem('cart') === '{"items":[]}'
         ) {
             showToast(`<i style="margin-right: 1.5rem" class="fa fa-shopping-cart fa-2x ms-2" aria-hidden="true"></i>Košarica je prazna.`, "toast-warning");
-
-            if (icon) icon.style.display = "";
-
-            buyButton.classList.remove("loading");
-
-            document.querySelectorAll('.spinner').forEach(el => el.remove());
-
+            resetBuyButton();
             return;
         }
 
@@ -1597,18 +1592,14 @@
 
             const data = await res.json();
 
+            // On success the browser leaves for Stripe; an error comes back only if the redirect failed.
             const {error} = await stripe.redirectToCheckout({sessionId: data.sessionId});
 
-            if (error) alert(error.message);
-
-            spinner.remove();
-
-            if (icon) icon.style.display = "";
-
-            buyButton.classList.remove("loading");
+            if (error) throw error;
         } catch (err) {
             console.error(err);
-            alert('Something went wrong starting Checkout.');
+            showToast(`<i style="margin-right: 1.5rem" class="fa fa-credit-card fa-2x ms-2" aria-hidden="true"></i>Plaćanje trenutno nije moguće pokrenuti. Pokušajte ponovno za nekoliko minuta.`, "toast-warning");
+            resetBuyButton();
         }
     });
 </script>
