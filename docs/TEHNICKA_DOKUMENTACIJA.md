@@ -157,24 +157,23 @@ Stranice se ne mijenjaju zbog testova. `helpers.mjs` čita HTML kao tekst, izdva
 | `price-display.test.mjs` | Čitanje i formatiranje cijena (`parseEuroPrice`, `formatEUR`), čišćenje starih naziva u košarici, oznake bazne i najniže cijene |
 | `order-confirmation.test.mjs` | Iznosi i ID-jevi stavki koji se šalju analitici (`parseEuroStringToNumber`, `slugify`, `displayAmount`) |
 | `price-lists-page.test.mjs` | Prikaz vremena objave cjenika po zagrebačkom vremenu (zimsko i ljetno) |
-| `site-consistency.test.mjs` | Postoje li sve lokalne datoteke na koje stranice upućuju, ista verzija `style.css` i isti `API_BASE` na svim stranicama, poveznice na cjenike i pravne stranice u svakom podnožju, slaganje ID-jeva proizvoda, elementi koje koriste skripte košarice i plaćanja |
+| `site-consistency.test.mjs` | Postoje li sve lokalne datoteke na koje stranice upućuju, nema li praznih poveznica i biraju li `tel:` poveznice broj, ista verzija `style.css` i isti `API_BASE` na svim stranicama, poveznice na cjenike i pravne stranice u svakom podnožju, slaganje ID-jeva proizvoda, elementi koje koriste skripte košarice i plaćanja |
 
-Trenutno stanje: 53 testa, 52 prolaze, 1 je označen kao poznata greška (`todo`, vidi nalaz 1).
+Trenutno stanje: 60 testova, svi prolaze.
 
 ## 9. Poznata ograničenja i nalazi
 
+Riješeno: poveznica „Politika privatnosti” na stranici uvjeta sada vodi na `gdpr.html`, „Nazovite nas” bira broj `+385 99 340 8440`, prazna LinkedIn ikona je uklonjena sa svih stranica i ispravljeno je „Dostupno u ljekarnama”.
+
 | # | Što | Gdje | Zašto je važno | Prijedlog |
 |---|---|---|---|---|
-| 1 | Poveznica „Politika privatnosti” u podnožju vodi na `terms-and-conditions.html` | `terms-and-conditions.html` | Kupac s te stranice ne može otvoriti politiku privatnosti | Promijeniti `href` u `gdpr.html`, zatim maknuti `todo` iz testa |
-| 2 | Poveznica „Nazovite nas” ima `href="tel:info@capobianco.hr"` | `index.html` (`#call-us`) | Na mobitelu poziva e-mail adresu umjesto broja | `href="tel:+385993408440"` |
-| 3 | LinkedIn poveznica ima prazan `href=""` | `index.html` (`#linkedin`) | Klik ponovno učita stranicu | Upisati adresu ili ukloniti ikonu |
-| 4 | Ako Stripe preusmjeravanje vrati grešku, poziva se `spinner.remove()` izvan bloka u kojem je `spinner` definiran; u `catch` grani gumb ostaje u stanju učitavanja | `index.html`, obrada klika na `#buy` | Gumb **Idi na plaćanje** ostaje zaključan dok se stranica ne osvježi | Definirati `spinner` izvan `if` bloka i u `catch` vratiti gumb u početno stanje |
-| 5 | Poruke o greškama su na engleskom (`alert('Something went wrong…')`) | `index.html` | Kupci vide engleski tekst | Prevesti ili zamijeniti s `showToast` |
-| 6 | `<html lang="en">`, a sadržaj je na hrvatskom | `index.html` | Čitači zaslona i tražilice | `lang="hr"` |
-| 7 | Pravopisna greška „Dosutpno u ljekarnama” | `index.html` | Vidljivo na stranici | „Dostupno” |
-| 8 | `parseEuroPrice` točku uvijek čita kao separator tisućica | `index.html` | Ako API ikad vrati „33.15 €” (druga kultura na poslužitelju), cijena u košarici bit će 3315 € | API treba i dalje slati decimalni zarez; test to dokumentira |
-| 9 | Potvrda narudžbe pri svakom učitavanju poziva `create-order` za BoxNow | `successful-payment.html` | Osvježavanje stranice može ponoviti poziv; ovisi o tome sprječava li API duplikate (nije provjereno u ovom repozitoriju) | Provjeriti zaštitu od duplikata na API-ju |
-| 10 | Gumbi (**Dodaj u košaricu**, **Isprazni košaricu**, **Pregled košarice**, **Idi na plaćanje**) su `<span>` elementi | `index.html` | Nisu dostupni tipkovnicom ni čitačima zaslona | Pretvoriti u `<button type="button">` |
-| 11 | Odbrojavanje do 31.12.2023. u `js/main.js` radi svake sekunde, a elemenata više nema | `js/main.js` | Nepotreban kod | Ukloniti `countDownTimer` |
-| 12 | Gumb **Preuzmi račun** nikad se ne prikazuje, jer API ne vraća `invoice_pdf` | `successful-payment.html` | Neiskorišteni dio sučelja | Dodati polje u API ili ukloniti gumb |
-| 13 | U repozitoriju su `web-shop-publish.zip` i `old_reviv_plus.zip` (oko 11 MB svaka) i `.idea/`; `READ-ME.txt` je prazan | korijen | Povećavaju repozitorij i zastarijevaju | Ukloniti ili zamijeniti ovom dokumentacijom |
+| 1 | Ako Stripe preusmjeravanje vrati grešku, poziva se `spinner.remove()` izvan bloka u kojem je `spinner` definiran; u `catch` grani gumb ostaje u stanju učitavanja | `index.html`, obrada klika na `#buy` | Gumb **Idi na plaćanje** ostaje zaključan dok se stranica ne osvježi | Definirati `spinner` izvan `if` bloka i u `catch` vratiti gumb u početno stanje |
+| 2 | Poruke o greškama su na engleskom (`alert('Something went wrong…')`) | `index.html` | Kupci vide engleski tekst | Prevesti ili zamijeniti s `showToast` |
+| 3 | `<html lang="en">`, a sadržaj je na hrvatskom | `index.html` | Čitači zaslona i tražilice | `lang="hr"` |
+| 4 | `parseEuroPrice` točku uvijek čita kao separator tisućica | `index.html` | Ako API ikad vrati „33.15 €” (druga kultura na poslužitelju), cijena u košarici bit će 3315 € | API treba i dalje slati decimalni zarez; test to dokumentira |
+| 5 | Potvrda narudžbe pri svakom učitavanju poziva `create-order` za BoxNow | `successful-payment.html` | Osvježavanje stranice može ponoviti poziv; ovisi o tome sprječava li API duplikate (nije provjereno u ovom repozitoriju) | Provjeriti zaštitu od duplikata na API-ju |
+| 6 | Gumbi (**Dodaj u košaricu**, **Isprazni košaricu**, **Pregled košarice**, **Idi na plaćanje**) su `<span>` elementi | `index.html` | Nisu dostupni tipkovnicom ni čitačima zaslona | Pretvoriti u `<button type="button">` |
+| 7 | Odbrojavanje do 31.12.2023. u `js/main.js` radi svake sekunde, a elemenata više nema | `js/main.js` | Nepotreban kod | Ukloniti `countDownTimer` |
+| 8 | Gumb **Preuzmi račun** nikad se ne prikazuje, jer API ne vraća `invoice_pdf` | `successful-payment.html` | Neiskorišteni dio sučelja | Dodati polje u API ili ukloniti gumb |
+| 9 | U repozitoriju su `web-shop-publish.zip` i `old_reviv_plus.zip` (oko 11 MB svaka) i `.idea/`; `READ-ME.txt` je prazan | korijen | Povećavaju repozitorij i zastarijevaju | Ukloniti ili zamijeniti ovom dokumentacijom |
+| 10 | Pravilo `#linkedin` u stilovima više se ne koristi, jer je LinkedIn ikona uklonjena | `css/style.css` | Mrtav CSS | Ukloniti pri sljedećoj izmjeni stilova (uz promjenu oznake `?ver=`) |

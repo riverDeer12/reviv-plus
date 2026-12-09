@@ -22,18 +22,19 @@ describe("every page", () => {
       assert.deepEqual(missing, []);
     });
 
+    test(`${name}: has no empty links and phone links dial a number`, () => {
+      assert.doesNotMatch(html, /href=""/);
+      for (const [, number] of html.matchAll(/href="tel:([^"]*)"/g)) {
+        assert.match(number, /^\+?[0-9 ]+$/, `tel:${number} is not a phone number`);
+      }
+    });
+
     test(`${name}: has a title and a mobile viewport`, () => {
       assert.match(html, /<title>[^<]+<\/title>/);
       assert.match(html, /name="viewport"/);
     });
 
-    // Known bug, see docs/TEHNICKA_DOKUMENTACIJA.md, "Poznata ograničenja i nalazi":
-    // the footer of terms-and-conditions.html links "Politika privatnosti" to itself instead of gdpr.html.
-    const knownBug = name === "terms-and-conditions.html"
-      ? { todo: "footer link Politika privatnosti points to terms-and-conditions.html instead of gdpr.html" }
-      : {};
-
-    test(`${name}: links to the price lists and all legal pages`, knownBug, () => {
+    test(`${name}: links to the price lists and all legal pages`, () => {
       for (const target of ["cjenici.html", "terms-and-conditions.html", "gdpr.html", "cookies-policy.html"]) {
         if (target === name) continue;
         assert.ok(html.includes(`href="${target}"`) || html.includes(`href="https://reviv-plus.com/${target}"`),
