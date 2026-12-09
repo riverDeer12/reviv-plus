@@ -1,0 +1,12 @@
+{
+  "name": "reviv-plus",
+  "private": true,
+  "description": "Web trgovina reviv-plus.com (statične stranice). package.json služi samo za pokretanje testova.",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:ci": "node --test --test-reporter=spec \"tests/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
